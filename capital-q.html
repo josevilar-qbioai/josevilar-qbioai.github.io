@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capital Q — Jose Antonio Vilar</title>
+<meta name="description" content="Nota en revisión sobre qué conserva valor cuando la capacidad de los modelos se replica pagando cómputo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Mismas variables y mismo ancho que index.html: la nota debe leerse como parte del sitio */
+:root {
+  --bg: #f1f6f5;
+  --fg: #102a2a;
+  --muted: #5b6e6d;
+  --faint: #d3e0de;
+  --accent: #0f6f72;
+  --font-body: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1817; --fg: #e3eeec; --muted: #8fa6a3; --faint: #1f2f2e; --accent: #5cc4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1817; --fg: #e3eeec; --muted: #8fa6a3; --faint: #1f2f2e; --accent: #5cc4bf;
+  color-scheme: dark;
+}
+
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-block: clamp(3rem, 10vh, 6rem) 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s, color .15s;
+}
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.back { font-family: var(--font-mono); font-size: 12.5px; }
+header { display: flex; flex-direction: column; gap: .35rem; }
+h1 { font-size: 18px; font-weight: 500; margin: 0; letter-spacing: -.01em; }
+.updated { color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; margin: 0; }
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  border-left: 2px solid var(--faint);
+  padding-left: .85rem;
+  margin: 0;
+}
+
+section { display: flex; flex-direction: column; gap: .75rem; }
+h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0; letter-spacing: .02em; }
+section p { margin: 0; }
+
+.pull {
+  margin: .25rem 0;
+  padding-left: .85rem;
+  border-left: 2px solid var(--accent);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+ul.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  padding-block: .35rem;
+  border-bottom: 1px solid var(--faint);
+}
+.row:last-child { border-bottom: 0; }
+.row .t { min-width: 0; }
+.row .v {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: .15rem;
+}
+.row .v.cap { color: var(--accent); }
+
+ol { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
+ol.plain { list-style: decimal; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
+
+footer { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: .35rem; border-top: 1px solid var(--faint); padding-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <p class="back"><a href="./">← Jose Antonio Vilar</a></p>
+
+  <header>
+    <h1>Capital Q</h1>
+    <p class="updated">Nota en revisión · 28 dic 2026</p>
+  </header>
+
+  <p class="note">Esta nota está abierta. La publico fechada para dejar constancia de en qué punto
+  está el razonamiento, no porque lo dé por cerrado.</p>
+
+  <section>
+    <p>En julio escribí que los tokens gastados en mi propio dominio valían más que los alquilados a
+    un modelo general. Era una idea sencilla y estaba mal planteada. Esta versión la corrige con una
+    teoría de hace doscientos años, que explica el asunto mejor que lo que yo había escrito.</p>
+
+    <p class="pull">Casi nada de lo que llamaba capital lo es. Si otro puede conseguirlo pagando
+    cómputo, es gasto corriente. Hoy lo que no se consigue así es comprobar que un resultado es
+    correcto. Los agentes aprenderán a comprobar. Entonces quedarán dos cosas: medir el mundo y
+    responder de la decisión.</p>
+  </section>
+
+  <section aria-labelledby="h-renta">
+    <h2 id="h-renta">La renta de la tierra</h2>
+    <p>Empiezo por el ejemplo, que es más claro que la teoría.</p>
+    <p>Hay dos campos. En el primero, con el mismo trabajo y la misma semilla, se cosechan cien sacos
+    de grano. En el segundo, peor, se cosechan ochenta. Mientras haya campo bueno de sobra, nadie
+    cultiva el malo y nadie paga por usar el bueno: hay tierra para todos. Cuando hace falta más
+    grano y se empieza a cultivar el campo malo, el precio tiene que cubrir el coste de producir allí,
+    porque si no, nadie lo cultivaría. A ese precio, el que tiene el campo bueno cosecha veinte sacos
+    más por el mismo trabajo. Esos veinte sacos son la renta.</p>
+    <p>De aquí salen tres cosas que conviene retener.</p>
+    <p>La primera: el campo peor en uso no paga renta. Solo cubre su coste.</p>
+    <p>La segunda: la renta no se paga porque el campo sea bueno, sino porque el grano está caro. Si
+    nadie necesita grano, el campo bueno no renta nada.</p>
+    <p>La tercera: si drenas el campo malo y lo mejoras, lo que ganas con esa mejora no es renta. Es
+    el rendimiento del dinero que has puesto, y se acaba cuando la obra se estropea o cuando todo el
+    mundo hace lo mismo.</p>
+    <p class="note">Esto es la renta diferencial. La formularon casi a la vez West, Malthus, Torrens
+    y Ricardo, en 1815. La versión que se estudia es la de Ricardo.</p>
+  </section>
+
+  <section aria-labelledby="h-copia">
+    <h2 id="h-copia">Qué se consigue pagando cómputo</h2>
+    <p>Ahora cambio el grano por el trabajo de pensar. Cuando un modelo hace bien una tarea, cualquiera
+    puede ejecutar más copias pagando cómputo. Esa capacidad es el campo malo: está disponible para
+    todos y rinde su coste, que es la factura del cómputo. No deja renta a nadie.</p>
+    <p>Así que, antes de llamar capital a algo, hago una sola pregunta: ¿podría otro conseguirlo
+    pagando solo cómputo? O dicho más corto: ¿qué queda si mañana lo hacen gratis?</p>
+    <ul class="rows">
+      <li class="row"><div class="t">Texto, código o análisis genérico</div><span class="v">lo hay para todos</span></li>
+      <li class="row"><div class="t">Agentes, prompts y tableros</div><span class="v">mejora, se gasta</span></li>
+      <li class="row"><div class="t">Modelo afinado</div><span class="v">mejora, se gasta</span></li>
+      <li class="row"><div class="t">Cálculos sobre datos públicos</div><span class="v">lo hay para todos</span></li>
+      <li class="row"><div class="t">Aprobaciones rutinarias</div><span class="v">lo hay para todos</span></li>
+      <li class="row"><div class="t">Pruebas propias con casos que nadie más tiene</div><span class="v cap">renta</span></li>
+      <li class="row"><div class="t">Datos de experimentos propios</div><span class="v cap">renta</span></li>
+      <li class="row"><div class="t">Responder de una decisión</div><span class="v cap">renta</span></li>
+      <li class="row"><div class="t">Una patente en vigor</div><span class="v cap">renta, con fecha de fin</span></li>
+    </ul>
+    <p>La fila de los modelos afinados es la que más me costó. Un modelo afinado con mis datos es el
+    campo drenado: mejora mientras dure, y deja de valer cuando sale un modelo general que lo hace
+    igual de bien. No es capital. Los economistas lo llaman cuasi-renta.</p>
+  </section>
+
+  <section aria-labelledby="h-comprobar">
+    <h2 id="h-comprobar">Por qué comprobar vale hoy</h2>
+    <p>Lo que hoy no se consigue pagando cómputo es saber si un resultado es correcto. Eso requiere
+    datos propios, casos de prueba que no estén publicados, y criterios decididos antes de mirar el
+    resultado.</p>
+    <p>Un ejemplo de mi propio trabajo. Estudiando la vibración de las proteínas como señal nueva, me
+    salió una mejora de 0,036 que parecía buena. El control que tenía puesto sobre los otros dos
+    métodos mostró que no lo era. Si no llego a tener ese control, lo doy por bueno y lo escribo. El
+    mérito no estuvo en la idea; estuvo en poder comprobarla.</p>
+    <p>Feynman lo dijo mejor: <q>el primer principio es que no debes engañarte a ti mismo, y eres la
+    persona más fácil de engañar</q>. Un control puesto de antemano sirve justo para eso.</p>
+    <p>Esto tiene una consecuencia buena y poco evidente. Si el cómputo se abarata, es decir, si se
+    cultiva más campo malo, la renta del campo bueno sube. Cuanta más inteligencia barata haya, más
+    vale poder comprobarla.</p>
+    <p>Y tiene otra mala, que es la que me señala el fallo. La renta depende de que alguien necesite
+    el grano. Puedo tener el mejor control del mundo y no cobrar nada por él si nadie quiere el
+    resultado comprobado. En lo que escribí en julio no había un solo cliente. Ese dato pesa más que
+    cualquiera de los técnicos.</p>
+  </section>
+
+  <section aria-labelledby="h-agentes">
+    <h2 id="h-agentes">Qué pasa cuando los agentes aprendan a comprobar</h2>
+    <p>Los agentes aprenden de las personas. Revisar un trabajo, contrastarlo y rechazarlo es una
+    tarea como otra cualquiera. A medida que aprendan a hacerla, dejarán de limitarse a producir y
+    pasarán a comprobar y verificar ellos.</p>
+    <p>Cuando eso ocurra, comprobar también se conseguirá pagando cómputo, y dejará de rentar. Es
+    decir: lo que acabo de poner en el centro de esta nota se irá al campo malo, igual que se fueron
+    los modelos afinados. No sé cuándo, ni en qué trabajos primero. Sé la dirección.</p>
+    <p>Un marco que solo funcione si eso no pasa no sirve de nada. Así que la pregunta que importa es
+    qué queda después.</p>
+  </section>
+
+  <section aria-labelledby="h-queda">
+    <h2 id="h-queda">Lo que no sale del cómputo</h2>
+    <p><b>Medir.</b> Un agente que sabe comprobar necesita algo contra lo que comprobar. El dato de un
+    experimento no se calcula: se mide. Hacen falta células, reactivos, aparatos y meses. En lo mío,
+    la diferencia entre una predicción y una afirmación es un ensayo de laboratorio, y eso no lo
+    abarata ningún modelo.</p>
+    <p><b>Responder.</b> Quién autorizó qué, con qué información y bajo qué norma. Un agente no puede
+    responder de una decisión ante nadie. La tarea se delega; la firma, no.</p>
+    <p><b>Una patente, mientras dure.</b> Es renta con fecha de caducidad escrita en el documento.</p>
+    <p>Si el trabajo de pensar se vuelve barato, la renta se va a lo que sigue siendo escaso y no se
+    fabrica con cómputo: energía, chips, red eléctrica, cobre. A la misma conclusión llegué por otro
+    camino en <a href="https://ssrn.com/abstract=6446598" target="_blank" rel="noopener">Scarcity and
+    Resilience</a>. No es que la inteligencia artificial destruya el valor. Lo cambia de sitio.</p>
+  </section>
+
+  <section aria-labelledby="h-tablero">
+    <h2 id="h-tablero">Mi propio tablero</h2>
+    <p>En 2026 construí Agent Board, un tablero para gobernar agentes: permisos, aprobación antes de
+    actuar y un registro encadenado de lo aprobado. En diciembre le hice la pregunta de arriba y miré
+    qué había.</p>
+    <p>Los proveedores de modelos ya traen esos controles de serie. Hay decenas de productos que hacen
+    lo mismo, y en código abierto hay versiones que resuelven incluso lo que al mío le faltaba. De las
+    siete cosas que mi tablero sabía hacer, seis se conseguían pagando cómputo o venían regaladas con
+    el modelo.</p>
+    <p>Lo dejé como herramienta interna para mis propios cálculos. El marco funcionó. Lo que no hice
+    fue aplicarlo a tiempo.</p>
+  </section>
+
+  <section aria-labelledby="h-error">
+    <h2 id="h-error">Cómo sabría que me equivoco</h2>
+    <ul class="plain">
+      <li>Si un modelo general iguala mis resultados sin usar los datos que he acumulado.</li>
+      <li>Si las decisiones que llevo registradas no mejoran ninguna prueba posterior.</li>
+      <li>Si un solo agente consigue la misma calidad más barato que varios.</li>
+      <li>Si el cómputo se abarata y la renta no aparece en la energía, los chips ni los materiales.</li>
+      <li>Si a nadie le importa lo suficiente poder comprobar como para pagarlo.</li>
+    </ul>
+    <p>La tercera la puedo comprobar yo, y está pendiente: la misma tarea con el mismo presupuesto,
+    hecha por uno, tres y seis agentes, medida con criterios fijados antes de empezar.</p>
+    <p>Esto no es una predicción ni un argumento de venta. Sirve para mirar el presente, no el futuro.
+    La pregunta que contesta no es qué pasará, sino qué de lo que hoy parece una ventaja ya ha dejado
+    de serlo. Si al aplicarlo nunca tengo que retirar nada mío, es que lo estoy aplicando mal.</p>
+  </section>
+
+  <footer>
+    <span><a href="./">Volver al inicio</a></span>
+    <span>Jose Antonio Vilar · <a href="https://orcid.org/0009-0008-1057-4223" target="_blank" rel="noopener">ORCID</a></span>
+  </footer>
+</main>
+
+</body>
+</html>
