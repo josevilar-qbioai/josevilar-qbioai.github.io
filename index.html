@@ -71,6 +71,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 
 section { display: flex; flex-direction: column; gap: .75rem; }
 h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0; letter-spacing: .02em; }
+h3 { font-size: 13px; font-weight: 500; margin: .5rem 0 -.25rem; }
+h3 + ul.rows { border-top: 0; margin-top: 0; padding-top: 0; }
 
 ul.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 ul.rows + ul.rows { border-top: 1px solid var(--faint); margin-top: .5rem; padding-top: .5rem; }
@@ -121,7 +123,7 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
     <p>Vivo y trabajo en Madrid.</p>
     <p>Llevo más de 25 años en el área de TI de la <a href="https://www.upm.es" target="_blank" rel="noopener">Universidad Politécnica de Madrid</a>. Hoy estoy en <a href="https://www.upm.es/serviciosdigitales/puesto-ti-y-software" target="_blank" rel="noopener">Puesto-TI y Software</a>. Me ocupo de la configuración de Microsoft Intune, Entra ID, Microsoft 365, Power Platform y Google Workspace, y del software y las licencias que usa la universidad.</p>
     <p>Empecé en soporte, montando y manteniendo los equipos de los usuarios, y pasé después a administrar sistemas. Ahora mi unidad lleva también los agentes de IA: quién puede crearlos, con qué permisos y cómo se despliegan, con Copilot Studio y Gemini.</p>
-    <p>En paralelo desarrollo <a href="https://qmetrikalabs.com" target="_blank" rel="noopener">QMetrika Labs</a>, un proyecto de investigación todavía en formación. Busco información termodinámica en las secuencias de ARN mensajero y la uso para clasificar variantes genéticas y para diseñar ARN. Estudio el Grado en Ciencia de Datos Aplicada en la <a href="https://www.uoc.edu" target="_blank" rel="noopener">UOC</a>.</p>
+    <p>En paralelo desarrollo <a href="https://qmetrikalabs.com" target="_blank" rel="noopener">QMetrika Labs</a>, un proyecto de investigación todavía en formación. Busco información termodinámica en las secuencias de ARN mensajero y la uso para diseñar ARN terapéutico, clasificar variantes genéticas y estudiar enfermedades de expansión de repeticiones. Estudio el Grado en Ciencia de Datos Aplicada en la <a href="https://www.uoc.edu" target="_blank" rel="noopener">UOC</a>.</p>
     <p>Puedes ver mi código en <a href="https://github.com/josevilar-qbioai" target="_blank" rel="noopener">github.com/josevilar-qbioai</a> y mis publicaciones en <a href="https://orcid.org/0009-0008-1057-4223" target="_blank" rel="noopener">ORCID</a>.</p>
   </div>
 
@@ -134,13 +136,18 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
         <span class="yr">2026</span>
       </li>
       <li class="row">
+        <div class="t">Copia y recuperación de la configuración de Microsoft 365
+          <div class="d">Exporta y versiona la configuración del tenant con Microsoft365DSC, GitLab propio y un Runner en Windows. Piloto con Entra ID e Intune.</div></div>
+        <span class="yr">2026</span>
+      </li>
+      <li class="row">
         <div class="t">Reasignación del almacenamiento de Microsoft 365
           <div class="d">Cuotas de OneDrive por grupos de seguridad para todo el personal.</div></div>
         <span class="yr">2026</span>
       </li>
       <li class="row">
         <div class="t">Módulos PowerShell de administración
-          <div class="d">UPMLaps, UPMGuests, UPMLicenses y UPMGroups, desplegados con Intune.</div></div>
+          <div class="d">UPMLaps, UPMGuests, UPMLicenses, UPMGroups y UPMTap, desplegados con Intune. UPMTap emite pases de acceso temporal (TAP) para técnicos sin guardar secretos: activa el rol necesario en PIM durante 10 minutos.</div></div>
         <span class="yr">2026</span>
       </li>
       <li class="row">
@@ -185,15 +192,16 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
 
   <section aria-labelledby="h-inv">
     <h2 id="h-inv">Investigación personal</h2>
+    <h3>QMetrika Labs · bioinformática</h3>
     <ul class="rows">
       <li class="row">
-        <div class="t"><a href="https://ssrn.com/abstract=6446598" target="_blank" rel="noopener">Scarcity and Resilience</a><span class="tag">SSRN</span>
-          <div class="d">Modelo matemático para invertir ante una tecnología que se replica a sí misma: IA y robótica. <a href="https://github.com/josevilar-qbioai/escasez-resiliencia-paper1" target="_blank" rel="noopener">Código y notebooks</a>.</div></div>
+        <div class="t"><a href="https://doi.org/10.5281/zenodo.21309529" target="_blank" rel="noopener">EnergyFingerprint frente a CADD, REVEL y AlphaMissense</a><span class="tag">informe técnico</span>
+          <div class="d">Comparativa en 7 genes. En conjunto, EnergyFingerprint queda por debajo de los tres. Que aporte algo que ellos no recogen es una hipótesis por probar.</div></div>
         <span class="yr">2026</span>
       </li>
       <li class="row">
-        <div class="t"><a href="https://github.com/josevilar-qbioai/energorna" target="_blank" rel="noopener">Patente EnergoRNA</a><span class="tag">P202630522</span>
-          <div class="d">Solicitud de patente asociada al método EnergyFingerprint.</div></div>
+        <div class="t"><a href="https://github.com/josevilar-qbioai/energorna" target="_blank" rel="noopener">energorna</a><span class="tag">PyPI</span>
+          <div class="d">Paquete de Python que describe cómo se interrumpen las repeticiones en enfermedades de expansión (DM1, Huntington, SCA1, X frágil). No usa ningún modelo entrenado.</div></div>
         <span class="yr">2026</span>
       </li>
       <li class="row">
@@ -202,9 +210,32 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
         <span class="yr">2026</span>
       </li>
       <li class="row">
-        <div class="t"><a href="https://github.com/josevilar-qbioai/energyfingerprint" target="_blank" rel="noopener">EnergyFingerprint</a>
-          <div class="d">Lectura de la información termodinámica de las secuencias de ARNm y <a href="https://github.com/josevilar-qbioai/synonymous-thermodynamic-classification" target="_blank" rel="noopener">clasificación de variantes sinónimas</a>.</div></div>
-        <span class="yr">2025</span>
+        <div class="t"><a href="https://doi.org/10.5281/zenodo.20275792" target="_blank" rel="noopener">Variantes sinónimas y perfil termodinámico del ARNm</a><span class="tag">preprint</span>
+          <div class="d">Una variante sinónima no cambia la proteína, pero sí la energía del ARNm. El trabajo mide ese cambio y lo usa para separar variantes patógenas de benignas. <a href="https://github.com/josevilar-qbioai/synonymous-thermodynamic-classification" target="_blank" rel="noopener">Código</a>.</div></div>
+        <span class="yr">2026</span>
+      </li>
+      <li class="row">
+        <div class="t">Patente EnergoRNA<span class="tag">P202630522</span>
+          <div class="d">Solicitud de patente sobre el diseño de ARNm guiado por la energía de apilamiento, el trabajo de la fila siguiente.</div></div>
+        <span class="yr">2026</span>
+      </li>
+      <li class="row">
+        <div class="t"><a href="https://doi.org/10.5281/zenodo.20228979" target="_blank" rel="noopener">Diseño de ARNm guiado por termodinámica</a><span class="tag">preprint</span>
+          <div class="d">Elige los codones de un ARNm según su energía de apilamiento (ΔG), un eje que la estructura secundaria (MFE) no recoge. Prueba de concepto computacional, sin validación experimental. <a href="https://github.com/josevilar-qbioai/mrna-stacking-analysis" target="_blank" rel="noopener">Código del análisis</a> (el optimizador no es público).</div></div>
+        <span class="yr">2026</span>
+      </li>
+      <li class="row">
+        <div class="t"><a href="https://doi.org/10.5281/zenodo.19831154" target="_blank" rel="noopener">EnergyFingerprint</a><span class="tag">preprint</span>
+          <div class="d">Perfiles termodinámicos de la secuencia de ARNm para clasificar variantes <i>missense</i>. <a href="https://github.com/josevilar-qbioai/energyfingerprint" target="_blank" rel="noopener">Código</a>.</div></div>
+        <span class="yr">2026</span>
+      </li>
+    </ul>
+    <h3>Ensayos y otros trabajos</h3>
+    <ul class="rows">
+      <li class="row">
+        <div class="t"><a href="https://ssrn.com/abstract=6446598" target="_blank" rel="noopener">Scarcity and Resilience</a><span class="tag">SSRN</span>
+          <div class="d">Modelo matemático para invertir ante una tecnología que se replica a sí misma: IA y robótica. <a href="https://github.com/josevilar-qbioai/escasez-resiliencia-paper1" target="_blank" rel="noopener">Código y notebooks</a> · <a href="https://josevilar-qbioai.github.io/escasez-macro-dashboard/" target="_blank" rel="noopener">Dashboard</a>.</div></div>
+        <span class="yr">2026</span>
       </li>
       <li class="row">
         <div class="t"><a href="capital-q.html">Capital Q</a><span class="tag">en revisión</span>
@@ -212,8 +243,13 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
         <span class="yr">2026</span>
       </li>
       <li class="row">
-        <div class="t"><a href="https://github.com/josevilar-qbioai/agent-canvas-model" target="_blank" rel="noopener">Agent Canvas Model</a> y <a href="https://github.com/josevilar-qbioai/agent-board" target="_blank" rel="noopener">Agent Board</a>
-          <div class="d">Marcos para diseñar y gobernar agentes de IA.</div></div>
+        <div class="t"><a href="https://github.com/josevilar-qbioai/agent-canvas-model" target="_blank" rel="noopener">Agent Canvas Model</a>
+          <div class="d">Lienzo para diseñar agentes de IA en tres fases: gobierno, diseño del agente y capa MCP. Cada agente lleva un criterio de aceptación para comprobar que cumple.</div></div>
+        <span class="yr">2026</span>
+      </li>
+      <li class="row">
+        <div class="t"><a href="https://github.com/josevilar-qbioai/agent-board" target="_blank" rel="noopener">Agent Board</a><span class="tag">herramienta interna</span>
+          <div class="d">Tablero para supervisar agentes, con aprobación humana antes de cualquier acción con efectos. El código está publicado.</div></div>
         <span class="yr">2026</span>
       </li>
     </ul>
@@ -221,7 +257,7 @@ footer { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-num
 
   <section aria-labelledby="h-tec">
     <h2 id="h-tec">Herramientas</h2>
-    <p class="stack"><span>Microsoft</span> Intune, Entra ID, Microsoft 365, Power Platform, Copilot Studio, Azure · <span>Google</span> Workspace, Cloud, Gemini · <span>Licencias</span> FlexLM, Sentinel RMS, CodeMeter, NetKey, KMS · <span>Sistemas</span> Windows Server, Debian · <span>Código y datos</span> PowerShell, Python, R, RStudio, SQL, conda, minería de datos · <span>IA</span> Claude, Grok Bot</p>
+    <p class="stack"><span>Microsoft</span> Intune, Entra ID, Microsoft 365, Power Platform, Copilot Studio, Azure · <span>Google</span> Workspace, Cloud, Gemini · <span>Licencias</span> FlexLM, Sentinel RMS, CodeMeter, NetKey, KMS · <span>Sistemas</span> Windows Server, Debian · <span>Código y datos</span> PowerShell, Python, R, RStudio, SQL, conda, minería de datos · <span>Bioinformática</span> PyTorch, modelos ESM, Ensembl VEP, Jupyter · <span>IA</span> Claude, Claude Code, MCP, Grok Bot</p>
   </section>
 
   <footer>
